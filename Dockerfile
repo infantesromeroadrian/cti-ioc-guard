@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 # CTI Guard API (research prototype). Offline demo data is baked in; no secrets are baked in.
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 COPY pyproject.toml README.md ./
 COPY src ./src
 RUN pip wheel --wheel-dir /wheels .
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 \
     APP_ENV=production DATABASE_URL=sqlite:////data/threat_intel.db
 RUN useradd --create-home --uid 1000 appuser && mkdir /data && chown appuser /data
